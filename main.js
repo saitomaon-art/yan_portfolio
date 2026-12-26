@@ -24,7 +24,7 @@ document.querySelectorAll('.nav-link').forEach(function (link) {
     e.preventDefault();
     var target = document.querySelector(href);
     if (!target) return;
-    var navHeight = 52;
+    var navHeight = document.querySelector('.nav-bar').offsetHeight;
     var top = target.getBoundingClientRect().top + window.scrollY - navHeight;
     window.scrollTo({ top: top, behavior: 'smooth' });
   });
@@ -41,7 +41,7 @@ document.querySelectorAll('.nav-link').forEach(function (link) {
   });
 
   window.addEventListener('scroll', function () {
-    var scrollY = window.scrollY + 80;
+    var scrollY = window.scrollY + 120;
     var current = 'top';
 
     sectionIds.forEach(function (id) {
@@ -62,13 +62,23 @@ document.querySelectorAll('.nav-link').forEach(function (link) {
 
 /** Open a work-detail modal by id (e.g. 'work1') */
 function openModal(id) {
-  document.getElementById('modal-' + id).classList.add('open');
+  var m = document.getElementById('modal-' + id);
+  m.classList.add('open');
+  /* 埋め込み(iframe)があるモーダルは、開いたときに初めて読み込む */
+  m.querySelectorAll('iframe[data-src]').forEach(function (f) { f.src = f.dataset.src; });
   document.body.style.overflow = 'hidden';
 }
 
 /** Close a work-detail modal by id */
+function stopEmbeds(m) {
+  /* 閉じたあとゲームの音が鳴り続けないように、iframeを空にする */
+  m.querySelectorAll('iframe[data-src]').forEach(function (f) { f.src = 'about:blank'; });
+}
+
 function closeModal(id) {
-  document.getElementById('modal-' + id).classList.remove('open');
+  var m = document.getElementById('modal-' + id);
+  m.classList.remove('open');
+  stopEmbeds(m);
   /* Only restore scroll if the lightbox is also closed */
   if (document.getElementById('lightbox').style.display !== 'flex') {
     document.body.style.overflow = '';
@@ -115,7 +125,7 @@ function renderLightbox() {
   lbImages.forEach(function (_, i) {
     var dot = document.createElement('div');
     dot.style.cssText =
-      'width:8px; height:8px; border-radius:50%; cursor:pointer;' +
+      'width:0.5rem; height:0.5rem; border-radius:50%; cursor:pointer;' +
       'transition:background 0.2s; background:' +
       (i === lbIndex ? '#E8386D' : 'rgba(255,255,255,0.25)') + ';';
     dot.addEventListener('click', (function (idx) {
@@ -189,6 +199,7 @@ document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') {
     document.querySelectorAll('.modal-overlay.open').forEach(function (modal) {
       modal.classList.remove('open');
+      stopEmbeds(modal);
       document.body.style.overflow = '';
     });
   }

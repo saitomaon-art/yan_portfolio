@@ -1,32 +1,5 @@
-/* ============================================================
-   YANTONG YAN — Portfolio Stylesheet
-   style.css
-   ============================================================
 
-   目次 (Table of Contents)
-   ─────────────────────────────
-   1.  CSS Variables (Design Tokens)
-   2.  Reset & Base
-   3.  Navigation Bar
-   4.  Hero Section
-   5.  Section Commons
-   6.  Profile Section
-   7.  Education Section
-   8.  Experience Section
-   9.  Self PR Section
-   10. Works / Portfolio Section
-   11. Modal
-   12. Lightbox
-   13. Footer
-   14. Utility
-   15. Responsive (max-width: 900px)
-   ─────────────────────────────
-*/
-
-
-/* ============================================================
-   1. CSS Variables (Design Tokens)
-   ============================================================ */
+/* サイト全体で使う色をここで一括管理している。変更したいときはここだけ直せばいい */
 :root {
   --pink:       #E8386D;
   --cyan:       #00C2CC;
@@ -38,44 +11,45 @@
 }
 
 
-/* ============================================================
-   2. Reset & Base
-   ============================================================ */
+
+
+/* 全要素のデフォルトの余白をリセットして、ブラウザ差異をなくしている */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+
+/* 基本のフォントと背景色。ナビの高さ分だけ上にpaddingを入れて被らないようにした */
 body {
   font-family: 'Noto Sans JP', sans-serif;
   background: var(--white);
   color: var(--dark);
   overflow-x: hidden;
-  padding-top: 52px; /* nav height */
+  padding-top: 3.25rem; /* nav height */
 }
 
 
-/* ============================================================
-   3. Navigation Bar
-   ============================================================ */
+
+/* 固定ナビゲーション。スクロールしても常に上に表示されるようにposition:fixedにした */
 .nav-bar {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 500;
-  height: 52px;
+  height: 3.25rem;
   background: var(--dark);
-  border-bottom: 2px solid var(--pink);
+  border-bottom: 0.125rem solid var(--pink);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 40px;
+  padding: 0 2.5rem;
 }
 
 .nav-logo {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 22px;
-  letter-spacing: 3px;
+  font-size: 1.375rem;
+  letter-spacing: 0.1875rem;
   color: var(--white);
   text-decoration: none;
 }
@@ -88,16 +62,16 @@ body {
 
 .nav-link {
   font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 2px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.125rem;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.6);
   text-decoration: none;
-  padding: 0 20px;
-  height: 52px;
+  padding: 0 1.25rem;
+  height: 3.25rem;
   display: flex;
   align-items: center;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 0.0625rem solid rgba(255, 255, 255, 0.08);
   transition: color 0.2s, background 0.2s;
 }
 .nav-link:hover {
@@ -106,18 +80,17 @@ body {
 }
 .nav-link.active {
   color: var(--pink);
-  border-bottom: 3px solid var(--pink);
+  border-bottom: 0.1875rem solid var(--pink);
 }
 .nav-link .nav-num {
   color: var(--pink);
-  font-size: 10px;
-  margin-right: 6px;
+  font-size: 0.625rem;
+  margin-right: 0.375rem;
 }
 
 
-/* ============================================================
-   4. Hero Section
-   ============================================================ */
+
+/* ヒーローセクション。左右2カラムで、左にテキスト・右にビジュアルを置く構成 */
 .hero {
   min-height: 100vh;
   background: var(--gray-light);
@@ -127,6 +100,8 @@ body {
   position: relative;
   overflow: hidden;
 }
+
+/* 背景にドット柄をSVGで敷いて、シンプルな背景に少しテクスチャを足した */
 .hero::before {
   content: '';
   position: absolute;
@@ -135,50 +110,54 @@ body {
 }
 
 .hero-left {
-  padding: 80px 60px;
+  padding: 5rem 3.75rem;
   position: relative;
   z-index: 1;
 }
 
+
+/* ▶▶▶ の三角形はborderだけで作っている。画像を使わずCSSだけで表現した */
 .play-icon {
   display: flex;
-  gap: 6px;
-  margin-bottom: 32px;
+  gap: 0.375rem;
+  margin-bottom: 2rem;
 }
 .play-arrow {
   width: 0;
   height: 0;
-  border-top: 14px solid transparent;
-  border-bottom: 14px solid transparent;
-  border-left: 22px solid var(--pink);
+  border-top: 0.875rem solid transparent;
+  border-bottom: 0.875rem solid transparent;
+  border-left: 1.375rem solid var(--pink);
 }
 
+
+/* メインタイトル。clampを使って画面幅に合わせてフォントサイズが変わるようにした */
 .hero-title {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(80px, 12vw, 140px);
+  font-size: clamp(5rem, 12vw, 8.75rem);
   line-height: 0.9;
-  letter-spacing: -2px;
+  letter-spacing: -0.125rem;
   color: var(--dark);
-  text-shadow: 4px 4px 0 var(--pink);
-  margin-bottom: 24px;
+  text-shadow: 0.25rem 0.25rem 0 var(--pink);
+  margin-bottom: 1.5rem;
 }
 
 .hero-subtitle {
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 700;
-  letter-spacing: 4px;
+  letter-spacing: 0.25rem;
   color: var(--dark);
-  margin-bottom: 32px;
+  margin-bottom: 2rem;
 }
 
 .hero-tag {
   display: inline-block;
   font-family: 'Space Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 2px;
-  padding: 8px 18px;
-  margin-right: 8px;
-  margin-bottom: 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.125rem;
+  padding: 0.5rem 1.125rem;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
   background: var(--dark);
   color: var(--white);
 }
@@ -186,26 +165,26 @@ body {
 .hero-tag.cyan { background: var(--cyan); color: var(--dark); }
 
 .hero-contact-bar {
-  margin-top: 48px;
+  margin-top: 3rem;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 1rem;
   flex-wrap: wrap;
   background: var(--dark);
-  padding: 14px 20px;
+  padding: 0.875rem 1.25rem;
   width: fit-content;
 }
 .hero-contact-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
   font-family: 'Space Mono', monospace;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--white);
 }
 .hero-contact-item .dot {
-  width: 6px;
-  height: 6px;
+  width: 0.375rem;
+  height: 0.375rem;
   background: var(--pink);
   border-radius: 50%;
 }
@@ -217,23 +196,23 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 60px 40px;
+  padding: 3.75rem 2.5rem;
 }
 
 .speech-stack {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 1.25rem;
   width: 100%;
-  max-width: 460px;
+  max-width: 28.75rem;
 }
 .speech-bubble {
-  border-radius: 50px;
+  border-radius: 3.125rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 120px;
-  font-size: 56px;
+  height: 7.5rem;
+  font-size: 3.5rem;
   position: relative;
 }
 .bubble-pink { background: var(--pink); }
@@ -242,98 +221,99 @@ body {
 .bubble-cyan::after {
   content: '';
   position: absolute;
-  bottom: -22px;
-  left: 60px;
+  bottom: -1.375rem;
+  left: 3.75rem;
   width: 0;
   height: 0;
-  border-left: 20px solid transparent;
+  border-left: 1.25rem solid transparent;
   border-right: 0;
-  border-top: 26px solid var(--cyan);
+  border-top: 1.625rem solid var(--cyan);
 }
 
 
-/* ============================================================
-   5. Section Commons
-   ============================================================ */
-section { padding: 80px 60px; }
+
+/* セクション共通の余白。上下左右に統一した余白を取っている */
+section { padding: 5rem 3.75rem; }
 
 .section-header {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 48px;
+  gap: 1rem;
+  margin-bottom: 3rem;
 }
-.section-arrows { display: flex; gap: 4px; }
+.section-arrows { display: flex; gap: 0.25rem; }
 .section-arrow {
   width: 0;
   height: 0;
-  border-top: 10px solid transparent;
-  border-bottom: 10px solid transparent;
-  border-left: 16px solid var(--dark);
+  border-top: 0.625rem solid transparent;
+  border-bottom: 0.625rem solid transparent;
+  border-left: 1rem solid var(--dark);
 }
 .section-title {
   font-family: 'Space Mono', monospace;
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 0.125rem;
   text-transform: uppercase;
 }
 
+
+/* セクションの区切りに使う縞模様のバー。repeating-linear-gradientで繰り返し模様を作った */
 .stripe-bar {
-  height: 12px;
+  height: 0.75rem;
   background: repeating-linear-gradient(
     90deg,
-    var(--dark) 0px, var(--dark) 20px,
-    var(--pink) 20px, var(--pink) 40px
+    var(--dark) 0rem, var(--dark) 1.25rem,
+    var(--pink) 1.25rem, var(--pink) 2.5rem
   );
 }
 
 
-/* ============================================================
-   6. Profile Section
-   ============================================================ */
+
+
+/* プロフィールを3カラムに分けて、写真・情報・スキルを横並びで見せる構成にした */
 .profile-grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 0;
-  border: 2px solid var(--dark);
+  border: 0.125rem solid var(--dark);
 }
 
 .profile-photo-col {
-  border-right: 2px solid var(--dark);
+  border-right: 0.125rem solid var(--dark);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px;
+  padding: 2.5rem;
   background: var(--card-bg);
 }
 
 .profile-photo {
-  width: 180px;
-  height: 180px;
+  width: 11.25rem;
+  height: 11.25rem;
   border-radius: 50%;
-  border: 4px solid var(--pink);
+  border: 0.25rem solid var(--pink);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 60px;
+  font-size: 3.75rem;
   color: var(--white);
   overflow: hidden;
 }
 
 .profile-info-col {
-  border-right: 2px solid var(--dark);
-  padding: 40px;
+  border-right: 0.125rem solid var(--dark);
+  padding: 2.5rem;
 }
 
 .profile-row {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 20px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--gray-light);
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 0.0625rem solid var(--gray-light);
 }
 .profile-row:last-child {
   border-bottom: none;
@@ -342,27 +322,29 @@ section { padding: 80px 60px; }
 }
 .profile-label {
   font-family: 'Space Mono', monospace;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--gray-mid);
-  letter-spacing: 1px;
-  width: 80px;
+  letter-spacing: 0.0625rem;
+  width: 5rem;
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 0.125rem;
 }
 .profile-value {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.6;
 }
 
-.profile-skills-col { padding: 40px; }
+.profile-skills-col { padding: 2.5rem; }
 
+
+/* スキルをボックス型にして目立たせた。nth-childで色を変えてリズムをつけている */
 .skill-box {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 28px;
-  letter-spacing: 2px;
-  padding: 14px 18px;
-  margin-bottom: 10px;
+  font-size: 1.75rem;
+  letter-spacing: 0.125rem;
+  padding: 0.875rem 1.125rem;
+  margin-bottom: 0.625rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -374,8 +356,8 @@ section { padding: 80px 60px; }
 .skill-box:nth-child(4) { background: var(--gray-mid); }
 
 .skill-dot {
-  width: 10px;
-  height: 10px;
+  width: 0.625rem;
+  height: 0.625rem;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.4);
 }
@@ -383,67 +365,70 @@ section { padding: 80px 60px; }
 .lang-badge {
   display: inline-block;
   font-family: 'Space Mono', monospace;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 1px;
-  padding: 6px 14px;
-  margin-top: 16px;
-  margin-right: 6px;
+  letter-spacing: 0.0625rem;
+  padding: 0.375rem 0.875rem;
+  margin-top: 1rem;
+  margin-right: 0.375rem;
   background: var(--dark);
   color: var(--white);
 }
 .n1-badge { background: var(--pink); }
 
 
-/* ============================================================
-   7. Education Section
-   ============================================================ */
+
+
+/* 学歴カード。左に年号を大きく出して、右に学校名や説明を並べるレイアウト */
 .edu-card {
-  border: 2px solid var(--dark);
+  border: 0.125rem solid var(--dark);
   background: var(--white);
-  padding: 40px;
+  padding: 2.5rem;
   display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 40px;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 2.5rem;
   align-items: start;
 }
 
 .edu-year-num {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 64px;
+  font-size: 4rem;
   color: var(--pink);
   line-height: 1;
 }
 .edu-year-label {
   font-family: 'Space Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 2px;
+  font-size: 0.625rem;
+  letter-spacing: 0.125rem;
   color: var(--gray-mid);
-  margin-top: 4px;
+  margin-top: 0.25rem;
 }
 
-.edu-school  { font-size: 20px; font-weight: 900; margin-bottom: 6px; }
-.edu-dept    { font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: 1px; color: var(--pink); margin-bottom: 8px; }
-.edu-period  { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--gray-mid); margin-bottom: 16px; }
-.edu-desc    { font-size: 14px; line-height: 1.9; color: #444; }
-.edu-old     { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--gray-light); font-family: 'Space Mono', monospace; font-size: 13px; color: var(--gray-mid); }
+.edu-school  { font-size: 1.25rem; font-weight: 900; margin-bottom: 0.375rem; }
+.edu-dept    { font-family: 'Space Mono', monospace; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.0625rem; color: var(--pink); margin-bottom: 0.5rem; }
+.edu-period  { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--gray-mid); margin-bottom: 1rem; }
+.edu-desc    { font-size: 0.875rem; line-height: 1.9; color: #444; }
+.edu-old     { margin-top: 1rem; padding-top: 1rem; border-top: 0.0625rem solid var(--gray-light); font-family: 'Space Mono', monospace; font-size: 0.8125rem; color: var(--gray-mid); }
 
 
-/* ============================================================
-   8. Experience Section
-   ============================================================ */
+
+/* 職歴セクションは背景を黒にして、他のセクションと明確に差別化した */
 .exp-section { background: var(--dark); }
 
+
+/* 3社の経歴を横並びで比較できるように3カラムにした */
 .exp-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
+  gap: 0.125rem;
 }
 
+
+/* カードの上部にボーダーを入れて、nth-childで会社ごとに色を変えている */
 .exp-card {
   background: #1A1A1A;
-  padding: 32px 28px;
-  border-top: 4px solid var(--gray-mid);
+  padding: 2rem 1.75rem;
+  border-top: 0.25rem solid var(--gray-mid);
 }
 .exp-card:nth-child(1) { border-top-color: var(--pink); }
 .exp-card:nth-child(2) { border-top-color: var(--cyan); }
@@ -451,31 +436,31 @@ section { padding: 80px 60px; }
 
 .exp-year {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 56px;
-  letter-spacing: -2px;
+  font-size: 3.5rem;
+  letter-spacing: -0.125rem;
   line-height: 1;
   color: rgba(255, 255, 255, 0.08);
-  margin-bottom: 12px;
+  margin-bottom: 0.75rem;
 }
-.exp-company  { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
-.exp-period   { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--gray-mid); margin-bottom: 16px; }
+.exp-company  { font-size: 0.9375rem; font-weight: 700; color: var(--white); margin-bottom: 0.25rem; }
+.exp-period   { font-family: 'Space Mono', monospace; font-size: 0.6875rem; color: var(--gray-mid); margin-bottom: 1rem; }
 
 .exp-type-tag {
   display: inline-block;
   font-family: 'Space Mono', monospace;
-  font-size: 10px;
-  padding: 3px 8px;
-  margin-bottom: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.625rem;
+  padding: 0.1875rem 0.5rem;
+  margin-bottom: 0.75rem;
+  border: 0.0625rem solid rgba(255, 255, 255, 0.2);
   color: rgba(255, 255, 255, 0.5);
 }
 
-.exp-tasks { list-style: none; margin-top: 12px; }
+.exp-tasks { list-style: none; margin-top: 0.75rem; }
 .exp-tasks li {
   position: relative;
-  padding-left: 14px;
-  margin-bottom: 4px;
-  font-size: 13px;
+  padding-left: 0.875rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.8125rem;
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.65);
 }
@@ -483,135 +468,169 @@ section { padding: 80px 60px; }
   content: '▶';
   position: absolute;
   left: 0;
-  top: 5px;
-  font-size: 8px;
+  top: 0.3125rem;
+  font-size: 0.5rem;
   color: var(--pink);
 }
 
 
-/* ============================================================
-   9. Self PR Section
-   ============================================================ */
+/* 自己PRとガクチカを2カラムで並べて、一度に読み比べできるようにした */
 .pr-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2px;
+  gap: 0.125rem;
 }
 
 .pr-card {
-  padding: 40px;
-  border: 2px solid var(--dark);
+  padding: 2.5rem;
+  border: 0.125rem solid var(--dark);
 }
 
 .pr-accent {
   display: inline-block;
   font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 1px;
-  padding: 3px 10px;
-  margin-bottom: 14px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.0625rem;
+  padding: 0.1875rem 0.625rem;
+  margin-bottom: 0.875rem;
   background: var(--pink);
   color: var(--white);
 }
 
 .pr-card-title {
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 900;
   line-height: 1.3;
-  margin-bottom: 16px;
+  margin-bottom: 1rem;
 }
 .pr-card-text {
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.9;
   color: #444;
 }
 
 
-/* ============================================================
-   10. Works / Portfolio Section
-   ============================================================ */
+
+/* 制作実績セクション。少しベージュがかった背景で他セクションと区別した */
 .works-section { background: var(--card-bg); }
 
+
+/* 作品を3カラムのグリッドで並べた。作品が増えても自動的に折り返される */
 .works-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 1rem;
 }
 
+
+/* 作品カード。ホバーで少し浮き上がるようにして、クリックできることを伝えている */
 .work-card {
   background: var(--white);
-  border: 2px solid var(--dark);
+  border: 0.125rem solid var(--dark);
   overflow: hidden;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 .work-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 6px 6px 0 var(--pink);
+  transform: translateY(-0.25rem);
+  box-shadow: 0.375rem 0.375rem 0 var(--pink);
 }
 
 .work-card-header {
   background: var(--dark);
-  padding: 12px 16px;
+  padding: 0.75rem 1rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 .work-card-cat {
   font-family: 'Space Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 2px;
+  font-size: 0.625rem;
+  letter-spacing: 0.125rem;
   text-transform: uppercase;
   color: var(--pink);
 }
-.work-card-dots { display: flex; gap: 4px; }
-.work-dot { width: 8px; height: 8px; border-radius: 50%; }
+.work-card-dots { display: flex; gap: 0.25rem; }
+.work-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; }
 
 .work-img-placeholder {
   width: 100%;
-  height: 140px;
+  height: 8.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 15px;
-  letter-spacing: 2px;
+  font-size: 0.9375rem;
+  letter-spacing: 0.125rem;
   text-align: center;
-  padding: 0 10px;
+  padding: 0 0.625rem;
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.7);
 }
 
-.work-card-body  { padding: 20px; }
-.work-card-name  { font-size: 15px; font-weight: 900; line-height: 1.3; margin-bottom: 6px; }
-.work-card-desc  { font-size: 12px; line-height: 1.6; color: #666; margin-bottom: 12px; }
+.work-card-body  { padding: 1.25rem; }
+.work-card-name  { font-size: 0.9375rem; font-weight: 900; line-height: 1.3; margin-bottom: 0.375rem; }
+.work-card-desc  { font-size: 0.75rem; line-height: 1.6; color: #666; margin-bottom: 0.75rem; }
 
-.work-card-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.work-card-tags { display: flex; flex-wrap: wrap; gap: 0.25rem; }
 .work-tag {
   font-family: 'Space Mono', monospace;
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 700;
-  padding: 3px 8px;
+  padding: 0.1875rem 0.5rem;
   background: var(--gray-light);
   color: var(--dark);
 }
 
 .work-card-cta {
-  margin-top: 14px;
+  margin-top: 0.875rem;
   font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 1px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.0625rem;
   color: var(--pink);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.375rem;
 }
 .work-card-cta::after { content: '→'; }
 
+.work-card-cta-old { color: var(--gray-mid); font-size: 0.6875rem; }
 
-/* ============================================================
-   11. Modal
-   ============================================================ */
+
+
+/* works.htmlへの誘導ボックス。テキストとボタンを横並びにして、視線が流れるようにした */
+.teaser-box {
+  border: 0.125rem solid var(--dark);
+  padding: 2.75rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: var(--card-bg);
+}
+.teaser-title { font-size: 1.25rem; font-weight: 900; margin-bottom: 0.625rem; }
+.teaser-desc { font-size: 0.875rem; line-height: 1.8; color: #444; max-width: 32.5rem; }
+.teaser-btn {
+  flex-shrink: 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.0625rem;
+  color: var(--white);
+  background: var(--dark);
+  padding: 1rem 1.625rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  gap: 0.625rem;
+  transition: background 0.2s;
+}
+.teaser-btn:hover { background: var(--pink);}
+.teaser-btn span { color: var(--pink); }
+.teaser-btn:hover span { color: var(--white); }
+
+
+/* モーダルの背景。display:noneで隠しておいて、jsでopenクラスを付けると表示される */
 .modal-overlay {
   display: none;
   position: fixed;
@@ -619,7 +638,7 @@ section { padding: 80px 60px; }
   z-index: 1000;
   background: rgba(0, 0, 0, 0.85);
   overflow-y: auto;
-  padding: 40px 20px;
+  padding: 2.5rem 1.25rem;
 }
 .modal-overlay.open {
   display: flex;
@@ -627,65 +646,69 @@ section { padding: 80px 60px; }
   justify-content: center;
 }
 
+
+/* モーダルの中身。最大幅を53.75remに抑えて、大きい画面でも読みやすくした */
 .modal-box {
   background: var(--white);
   width: 100%;
-  max-width: 860px;
+  max-width: 53.75rem;
   position: relative;
   animation: modalIn 0.3s ease;
 }
+
+/* モーダルが開くときに下から浮かび上がるアニメーション */
 @keyframes modalIn {
-  from { opacity: 0; transform: translateY(30px); }
+  from { opacity: 0; transform: translateY(1.875rem); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
 .modal-close {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 1rem;
+  right: 1rem;
   z-index: 10;
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   background: var(--dark);
   color: var(--white);
   border: none;
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 20px;
+  font-size: 1.25rem;
   cursor: pointer;
 }
 .modal-close:hover { background: var(--pink); }
 
 .modal-hero-placeholder {
   width: 100%;
-  height: 300px;
+  height: 18.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 24px;
-  letter-spacing: 3px;
+  font-size: 1.5rem;
+  letter-spacing: 0.1875rem;
   color: rgba(255, 255, 255, 0.5);
 }
 
-.modal-header { padding: 32px 40px 0; }
+.modal-header { padding: 2rem 2.5rem 0; }
 .modal-cat {
   font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 2px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.125rem;
   text-transform: uppercase;
   color: var(--pink);
-  margin-bottom: 8px;
+  margin-bottom: 0.5rem;
 }
-.modal-title { font-size: 26px; font-weight: 900; line-height: 1.3; }
+.modal-title { font-size: 1.625rem; font-weight: 900; line-height: 1.3; }
 
-.modal-body  { padding: 24px 40px 40px; }
-.modal-desc  { font-size: 14px; line-height: 1.9; color: #444; margin-bottom: 24px; }
+.modal-body  { padding: 1.5rem 2.5rem 2.5rem; }
+.modal-desc  { font-size: 0.875rem; line-height: 1.9; color: #444; margin-bottom: 1.5rem; }
 
 .modal-images {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 10px;
-  margin-bottom: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  gap: 0.625rem;
+  margin-bottom: 1.5rem;
 }
 .modal-img-item {
   aspect-ratio: 4 / 3;
@@ -708,29 +731,28 @@ section { padding: 80px 60px; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 10px;
+  gap: 0.5rem;
+  padding: 0.625rem;
   text-align: center;
   font-family: 'Space Mono', monospace;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--gray-mid);
 }
-.modal-img-placeholder .upload-icon { font-size: 28px; opacity: 0.4; }
+.modal-img-placeholder .upload-icon { font-size: 1.75rem; opacity: 0.4; }
 
-.modal-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.modal-tags { display: flex; flex-wrap: wrap; gap: 0.375rem; }
 .modal-tag {
   font-family: 'Space Mono', monospace;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 700;
-  padding: 5px 12px;
+  padding: 0.3125rem 0.75rem;
   background: var(--dark);
   color: var(--white);
 }
 
 
-/* ============================================================
-   12. Lightbox
-   ============================================================ */
+
+/* ライトボックス：画像を全画面で見るための黒背景オーバーレイ */
 #lightbox {
   display: none;
   position: fixed;
@@ -744,14 +766,14 @@ section { padding: 80px 60px; }
 
 .lb-close {
   position: absolute;
-  top: 20px;
-  right: 24px;
-  width: 48px;
-  height: 48px;
+  top: 1.25rem;
+  right: 1.5rem;
+  width: 3rem;
+  height: 3rem;
   background: none;
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  border: 0.125rem solid rgba(255, 255, 255, 0.3);
   color: #fff;
-  font-size: 22px;
+  font-size: 1.375rem;
   cursor: pointer;
   transition: border-color 0.2s;
 }
@@ -762,60 +784,58 @@ section { padding: 80px 60px; }
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 56px;
-  height: 56px;
+  width: 3.5rem;
+  height: 3.5rem;
   background: rgba(255, 255, 255, 0.08);
   border: none;
   color: #fff;
-  font-size: 40px;
+  font-size: 2.5rem;
   cursor: pointer;
   transition: background 0.2s;
 }
 .lb-prev:hover,
 .lb-next:hover { background: rgba(232, 56, 109, 0.6); }
-.lb-prev { left: 16px; }
-.lb-next { right: 16px; }
+.lb-prev { left: 1rem; }
+.lb-next { right: 1rem; }
 
 #lb-img {
   max-width: 88vw;
   max-height: 80vh;
   object-fit: contain;
   display: block;
-  box-shadow: 0 8px 60px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0.5rem 3.75rem rgba(0, 0, 0, 0.7);
 }
 
 .lb-info {
-  margin-top: 18px;
+  margin-top: 1.125rem;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 1.25rem;
 }
 #lb-caption {
   font-family: 'Space Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 1px;
+  font-size: 0.75rem;
+  letter-spacing: 0.0625rem;
   color: rgba(255, 255, 255, 0.6);
 }
 #lb-counter {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 20px;
-  letter-spacing: 3px;
+  font-size: 1.25rem;
+  letter-spacing: 0.1875rem;
   color: var(--pink);
 }
 
 #lb-dots {
-  margin-top: 14px;
+  margin-top: 0.875rem;
   display: flex;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 
-/* ============================================================
-   13. Footer
-   ============================================================ */
+/* フッター。左に名前、右に連絡先を置いて左右対称のレイアウトにした */
 footer {
   background: var(--dark);
-  padding: 48px 60px;
+  padding: 3rem 3.75rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -823,85 +843,142 @@ footer {
 
 .footer-name {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 48px;
-  letter-spacing: 4px;
+  font-size: 3rem;
+  letter-spacing: 0.25rem;
   color: var(--white);
 }
 .footer-name span { color: var(--pink); }
 
 .footer-kana {
-  font-size: 13px;
-  letter-spacing: 2px;
+  font-size: 0.8125rem;
+  letter-spacing: 0.125rem;
   color: var(--gray-mid);
-  margin-top: 4px;
+  margin-top: 0.25rem;
 }
 
 .footer-email {
   font-family: 'Space Mono', monospace;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--gray-mid);
-  margin-bottom: 8px;
+  margin-bottom: 0.5rem;
 }
 
 .footer-badge {
   display: inline-block;
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 20px;
-  letter-spacing: 3px;
-  padding: 6px 20px;
+  font-size: 1.25rem;
+  letter-spacing: 0.1875rem;
+  padding: 0.375rem 1.25rem;
   background: var(--pink);
   color: var(--white);
 }
 
 
-/* ============================================================
-   14. Utility
-   ============================================================ */
 .email-pink {
   font-family: 'Space Mono', monospace;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--pink);
 }
 
 
-/* ============================================================
-   15. Responsive (max-width: 900px)
-   ============================================================ */
+
+/* スマホ・タブレット対応。56.25rem以下になったらカラム数を減らして縦積みに変える */
 @media (max-width: 900px) {
   /* Nav */
-  .nav-bar    { padding: 0 16px; }
-  .nav-link   { padding: 0 12px; font-size: 10px; }
-  .nav-logo   { font-size: 18px; }
+  .nav-bar    { padding: 0 1rem; }
+  .nav-link   { padding: 0 0.75rem; font-size: 0.625rem; }
+  .nav-logo   { font-size: 1.125rem; }
 
   /* Hero */
   .hero       { grid-template-columns: 1fr; min-height: auto; }
   .hero-right { display: none; }
-  .hero-left  { padding: 48px 24px; }
+  .hero-left  { padding: 3rem 1.5rem; }
 
   /* Sections */
-  section { padding: 48px 24px; }
+  section { padding: 3rem 1.5rem; }
 
   /* Profile */
   .profile-grid      { grid-template-columns: 1fr; }
   .profile-photo-col,
-  .profile-info-col  { border-right: none; border-bottom: 2px solid var(--dark); }
+  .profile-info-col  { border-right: none; border-bottom: 0.125rem solid var(--dark); }
 
   /* Education */
-  .edu-card { grid-template-columns: 1fr; gap: 16px; }
+  
+/* 学歴カード。左に年号を大きく出して、右に学校名や説明を並べるレイアウト */
+.edu-card { grid-template-columns: 1fr; gap: 1rem; }
 
   /* Experience */
-  .exp-grid { grid-template-columns: 1fr; }
+  
+/* 3社の経歴を横並びで比較できるように3カラムにした */
+.exp-grid { grid-template-columns: 1fr; }
 
   /* PR */
-  .pr-grid { grid-template-columns: 1fr; }
+  
+/* 自己PRとガクチカを2カラムで並べて、一度に読み比べできるようにした */
+.pr-grid { grid-template-columns: 1fr; }
+
+  
+/* works.htmlへの誘導ボックス。テキストとボタンを横並びにして、視線が流れるようにした */
+.teaser-box { flex-direction: column; align-items: flex-start; }
+  .teaser-btn { width: 100%; justify-content: center; }
 
   /* Works */
-  .works-grid { grid-template-columns: 1fr 1fr; }
+  
+/* 作品を3カラムのグリッドで並べた。作品が増えても自動的に折り返される */
+.works-grid { grid-template-columns: 1fr 1fr; }
 
   /* Modal */
   .modal-header,
-  .modal-body { padding-left: 20px; padding-right: 20px; }
+  .modal-
+/* 基本のフォントと背景色。ナビの高さ分だけ上にpaddingを入れて被らないようにした */
+body { padding-left: 1.25rem; padding-right: 1.25rem; }
 
   /* Footer */
-  footer { flex-direction: column; gap: 24px; text-align: center; }
+  
+/* フッター。左に名前、右に連絡先を置いて左右対称のレイアウトにした */
+footer { flex-direction: column; gap: 1.5rem; text-align: center; }
 }
+
+
+/* 表紙の右側。2枚のウィンドウを少し傾けて重ねて、「デザイン」と「コード」が出会う感じにした */
+.cover-stack { position: relative; width: 100%; max-width: 28.75rem; height: 26.25rem; }
+.cover-win { position: absolute; border: 0.125rem solid var(--dark); background: var(--white); }
+.cover-design { top: 0; left: 0; width: 80%; transform: rotate(-3deg); box-shadow: 0.5rem 0.5rem 0 var(--pink); }
+.cover-design img { display: block; width: 100%; height: 13.125rem; object-fit: cover; }
+.cover-code { bottom: 0; right: 0; width: 74%; transform: rotate(2deg); background: var(--dark); color: var(--white); box-shadow: 0.5rem 0.5rem 0 var(--cyan); }
+.cover-bar { display: flex; align-items: center; gap: 0.375rem; padding: 0.5rem 0.625rem; border-bottom: 0.125rem solid var(--dark); background: var(--gray-light); font-family: 'Space Mono', monospace; font-size: 0.625rem; letter-spacing: 0.125rem; color: var(--dark); }
+.cover-bar i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--dark); }
+.cover-bar span { margin-left: auto; }
+.cover-code .cover-bar { border-bottom-color: #333; }
+.cover-code pre { font-family: 'Space Mono', monospace; font-size: 0.75rem; line-height: 1.9; padding: 1rem; }
+.cover-sticker { position: absolute; right: -0.25rem; top: 44%; transform: rotate(-6deg); background: var(--pink); color: var(--white); border: 0.125rem solid var(--dark); font-family: 'Bebas Neue', sans-serif; font-size: 1.625rem; letter-spacing: 0.125rem; padding: 0.25rem 0.875rem; }
+
+/* 学んだ言語のチップと、資格の横並びバー */
+.skill-sub { margin-top: 1.125rem; font-family: 'Space Mono', monospace; font-size: 0.6875rem; letter-spacing: 0.125rem; color: var(--gray-mid); }
+.code-chips { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.5rem; }
+.code-chips span { font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700; padding: 0.3125rem 0.625rem; border: 0.125rem solid var(--dark); background: var(--white); }
+.qual-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: 1.5rem; padding: 1.25rem 1.75rem; border: 0.125rem solid var(--dark); background: var(--card-bg); }
+.qual-label { font-family: 'Space Mono', monospace; font-size: 0.6875rem; letter-spacing: 0.125rem; color: var(--gray-mid); }
+.qual-item { font-size: 0.875rem; font-weight: 700; }
+.qual-item b { color: var(--pink); font-size: 0.625rem; margin-right: 0.5rem; }
+
+/* 制作実績の棚の見出し（CODE / DESIGN）。2列のときはカードを少し大きく見せる */
+.works-group-head { display: flex; align-items: center; gap: 1.25rem; margin: 0.5rem 0 1.25rem; }
+.works-group-num { background: var(--dark); color: var(--white); font-family: 'Space Mono', monospace; font-size: 0.75rem; letter-spacing: 0.125rem; padding: 0.375rem 0.875rem; white-space: nowrap; }
+.works-group-title { font-size: 1.25rem; font-weight: 900; }
+.works-group-sub { font-size: 0.75rem; color: #666; margin-top: 0.125rem; }
+.works-grid.two { grid-template-columns: repeat(2, 1fr); margin-bottom: 3.5rem; }
+
+/* モーダル内の埋め込み（家計簿アプリとScratch）とリンクボタン */
+.embed-box { width: 100%; aspect-ratio: 16 / 10; background: var(--dark); }
+.embed-box.scratch { aspect-ratio: 485 / 402; }
+.embed-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+.modal-link { display: inline-block; margin-bottom: 1.25rem; padding: 0.625rem 1.25rem; background: var(--pink); color: var(--white); border: 0.125rem solid var(--dark); font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.0625rem; text-decoration: none; transition: box-shadow 0.2s, transform 0.2s; }
+.modal-link:hover { transform: translate(-0.125rem, -0.125rem); box-shadow: 0.25rem 0.25rem 0 var(--dark); }
+
+
+/* 文字や余白をぜんぶremにして、htmlのfont-sizeを変えるだけで全体の大きさを変えられるようにした。
+   PC（1280px以上）では150%、中くらいの画面では125%、スマホは今まで通り */
+html { font-size: 16px; }
+@media (min-width: 901px) { html { font-size: 20px; } }
+@media (min-width: 1280px) { html { font-size: 24px; } }

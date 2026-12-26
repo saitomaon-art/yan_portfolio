@@ -9,23 +9,19 @@
 </head>
 <body>
 
-
-<!-- ============================================================
-     NAVIGATION
-     ============================================================ -->
+<!-- ナビゲーション：ページ上部に固定して常に見えるようにした。
+     全部1ページに入れたので、リンクはページ内ジャンプだけにしている -->
 <nav class="nav-bar">
   <a href="#top" class="nav-logo">YANTONG <span>YAN</span></a>
   <div class="nav-links">
     <a href="#profile" class="nav-link"><span class="nav-num">01</span>プロフィール</a>
-    <a href="#pr"      class="nav-link"><span class="nav-num">02</span>自己PR</a>
-    <a href="#works"   class="nav-link"><span class="nav-num">03</span>制作実績</a>
+    <a href="#pr" class="nav-link"><span class="nav-num">02</span>自己PR</a>
+    <a href="#works" class="nav-link"><span class="nav-num">03</span>制作実績</a>
   </div>
 </nav>
 
-
-<!-- ============================================================
-     HERO
-     ============================================================ -->
+<!-- ヒーローセクション：最初に目に入る部分なので、名前とスキルをざっくり伝えられるようにした。
+     右側の吹き出しはデザイン的なアクセントとして置いている -->
 <section id="top" class="hero" style="padding:0;">
   <div class="hero-left">
     <div class="play-icon">
@@ -36,11 +32,12 @@
     <div class="hero-title">PORT<br>FOLIO</div>
     <div class="hero-subtitle">ポートフォリオ</div>
     <div>
-      <span class="hero-tag pink">グラフィックデザイン</span>
+      <span class="hero-tag  pink">グラフィックデザイン</span>
       <span class="hero-tag cyan">プロダクトデザイン</span>
       <span class="hero-tag">ECサイト制作</span>
       <span class="hero-tag">動画編集</span>
     </div>
+    <!-- 連絡先はひと目でわかるようにヒーロー内にまとめた -->
     <div class="hero-contact-bar">
       <div class="hero-contact-item"><div class="dot"></div><span>YANTONG YAN</span></div>
       <span class="hero-sep">|</span>
@@ -50,20 +47,30 @@
     </div>
   </div>
   <div class="hero-right">
-    <div class="speech-stack">
-      <div class="speech-bubble bubble-pink"></div>
-      <div class="speech-bubble bubble-gray" style="font-size:42px;"></div>
-      <div class="speech-bubble bubble-cyan"></div>
+    <!-- 表紙の右側：前職のデザインと、今学んでいるコードを2枚のウィンドウで重ねて見せた。
+         「デザイナー → Web」の流れが一目でわかるようにしたかった -->
+    <div class="cover-stack">
+      <div class="cover-win cover-design">
+        <div class="cover-bar"><i></i><i></i><i></i><span>DESIGN</span></div>
+        <img src="images/cover_macaron.jpg" alt="ネイルポリッシュ A+画像">
+      </div>
+      <div class="cover-win cover-code">
+        <div class="cover-bar"><i></i><i></i><i></i><span>CODE</span></div>
+<pre>&lt;me&gt;
+  design : 5 years
+  now    : html / js / python
+  next   : web x design
+&lt;/me&gt;</pre>
+      </div>
+      <div class="cover-sticker">DESIGN → CODE</div>
     </div>
   </div>
 </section>
 
 <div class="stripe-bar"></div>
 
-
-<!-- ============================================================
-     PROFILE
-     ============================================================ -->
+<!-- プロフィールセクション：採用担当者がまず確認したい基本情報をここに置いた。
+     3カラム構成にすることで、写真・個人情報・スキルを横並びで一覧できるようにした -->
 <section id="profile" style="background:var(--white);">
   <div class="section-header">
     <div class="section-arrows">
@@ -74,29 +81,33 @@
     <div class="section-title">プロフィール</div>
   </div>
   <div class="profile-grid">
+
+    <!-- 左カラム：顔写真と名前。円形にトリミングして親しみやすくした -->
     <div class="profile-photo-col">
       <div style="text-align:center;">
-     <div class="profile-photo">
-     <img src="images/profile.png" alt="顔写真" style="width:100%; height:100%; object-fit:cover;">
-    </div>
-        <div style="margin-top:16px;">
-          <div style="font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:3px;">YANTONG YAN</div>
-          <div style="font-size:13px; color:var(--gray-mid); margin-top:4px;">いぇんとう　いぇん</div>
+        <div class="profile-photo">
+          <img src="images/profile.png" alt="顔写真" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <div style="margin-top:1rem;">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1.625rem; letter-spacing:0.1875rem;">YANTONG YAN</div>
+          <div style="font-size:0.8125rem; color:var(--gray-mid); margin-top:0.25rem;">いぇんとう　いぇん</div>
         </div>
       </div>
     </div>
+
+    <!-- 中カラム：住所・メール・電話などの基本情報 -->
     <div class="profile-info-col">
       <div class="profile-row">
         <span class="profile-label">フリガナ</span>
-        <span class="profile-value">ガン　ゲントウ</span>
+        <span class="profile-value">ガン  ゲントウ</span>
       </div>
       <div class="profile-row">
         <span class="profile-label">生年月日</span>
-        <span class="profile-value">1997年11月05日（28歳）</span>
+        <span class="profile-value">1997年11月05日（29歳）</span>
       </div>
       <div class="profile-row">
         <span class="profile-label">現住所</span>
-        <span class="profile-value" style="font-size:13px;">〒272-0121 千葉県市川市<br>末広一丁目５－４ イチダビル１０１</span>
+        <span class="profile-value" style="font-size:0.8125rem;">〒272-0121 千葉県市川市<br>末広一丁目５－４ イチダビル１０１</span>
       </div>
       <div class="profile-row">
         <span class="profile-label">メール</span>
@@ -107,24 +118,36 @@
         <span class="profile-value">080-2881-8279</span>
       </div>
     </div>
+
+    <!-- 右カラム：使用ツールと語学スキル。スキルボックスの色を変えてリズムをつけた -->
     <div class="profile-skills-col">
-      <div style="font-family:'Space Mono',monospace; font-size:11px; color:var(--gray-mid); letter-spacing:2px; margin-bottom:16px;">使用ツール</div>
+      <div style="font-family:'Space Mono',monospace; font-size:0.6875rem; color:var(--gray-mid); letter-spacing:0.125rem; margin-bottom:1rem;">使用ツール</div>
       <div class="skill-box">Photoshop   <div class="skill-dot"></div></div>
       <div class="skill-box">Illustrator <div class="skill-dot"></div></div>
       <div class="skill-box">Premiere Pro<div class="skill-dot" style="background:rgba(0,0,0,0.3)"></div></div>
       <div class="skill-box">Lightroom   <div class="skill-dot"></div></div>
-      <div style="margin-top:20px;">
-        <span class="lang-badge n1-badge">🎌 日本語 N1</span>
-        <span class="lang-badge" style="background:#333;">🇨🇳 中国語 母語</span>
+      <!-- 専門学校で学んだ言語。ツールのボックスとは見た目を変えて区別した -->
+      <div class="skill-sub">学んだ言語</div>
+      <div class="code-chips"><span>Python</span><span>HTML</span><span>JavaScript</span></div>
+      <div style="margin-top:1.25rem;">
+        <span class="lang-badge n1-badge"> 日本語 N1</span>
+        <span class="lang-badge" style="background:#333;">🇨🇳 中国語 </span>
+        <span class="lang-badge" style="background:#333;">🇨🇳 広東語 母語</span>
       </div>
     </div>
+
+  </div>
+
+  <!-- 資格：3つだけなので、カラムに入れず横一列にして見やすくした -->
+  <div class="qual-row">
+    <div class="qual-label">資格・検定</div>
+    <div class="qual-item"><b>▶</b>日本語能力試験 N1</div>
+    <div class="qual-item"><b>▶</b>色彩活用ライフケアカラー検定</div>
+    <div class="qual-item"><b>▶</b>ITパスポート</div>
   </div>
 </section>
 
-
-<!-- ============================================================
-     EDUCATION
-     ============================================================ -->
+<!-- 学歴セクション：専門学校と以前の学歴をまとめて記載した -->
 <section style="background:var(--card-bg);">
   <div class="section-header">
     <div class="section-arrows">
@@ -147,10 +170,8 @@
   </div>
 </section>
 
-
-<!-- ============================================================
-     EXPERIENCE
-     ============================================================ -->
+<!-- 職務経歴セクション：3社の経歴を横並びで比較できるようにカード形式にした。
+     会社ごとに上部のボーダー色を変えて視覚的に区別しやすくした -->
 <section class="exp-section">
   <div class="section-header">
     <div class="section-arrows">
@@ -162,63 +183,58 @@
   </div>
   <div class="exp-grid">
 
-  <!-- ① 広州那緋瀾商貿有限公司 -->
-  <div class="exp-card">
-    <div class="exp-year">2019–22</div>
-    <span class="exp-type-tag">EC販促デザイン</span>
-    <div class="exp-company">広州那緋瀾商貿有限公司</div>
-    <div class="exp-period">2019.02 — 2022.01 ｜ グラフィックデザイナー</div>
-    <div style="font-size:12px; color:var(--gray-mid); line-height:1.7; margin-bottom:12px;">
-      日中合弁ヘアケアブランド「NOVELLA」を展開し、シャンプー・スキンケア商品の企画・販売を行う企業。
+    <div class="exp-card">
+      <div class="exp-year">2019–22</div>
+      <span class="exp-type-tag">EC販促デザイン</span>
+      <div class="exp-company">広州那緋瀾商貿有限公司</div>
+      <div class="exp-period">2019.02 — 2022.01 ｜ グラフィックデザイナー</div>
+      <div style="font-size:0.75rem; color:var(--gray-mid); line-height:1.7; margin-bottom:0.75rem;">
+        日中合弁ヘアケアブランド「NOVELLA」を展開し、シャンプー・スキンケア商品の企画・販売を行う企業。
+      </div>
+      <ul class="exp-tasks">
+        <li>運営担当と連携しながら、京東・天猫・唯品会向けの商品画像・商品ラベル・店頭販促物を制作</li>
+        <li>小紅書（RED）プロモーション画像制作</li>
+        <li>媒体ごとの特性を踏まえてデザインを調整し、ブランドイメージを統一したクリエイティブ制作に取り組んだ</li>
+      </ul>
     </div>
-    <ul class="exp-tasks">
-      <li>運営担当と連携しながら、京東・天猫・唯品会向けの商品画像・商品ラベル・店頭販促物を制作</li>
-      <li>小紅書（RED）プロモーション画像制作</li>
-      <li>媒体ごとの特性を踏まえてデザインを調整し、ブランドイメージを統一したクリエイティブ制作に取り組んだ</li>
-    </ul>
-  </div>
 
-  <!-- ② 広州米希国際貿易有限公司 -->
-  <div class="exp-card">
-    <div class="exp-year">2022–23</div>
-    <span class="exp-type-tag">越境ECデザイン</span>
-    <div class="exp-company">広州米希国際貿易有限公司</div>
-    <div class="exp-period">2022.05 — 2023.02 ｜ グラフィックデザイナー</div>
-    <div style="font-size:12px; color:var(--gray-mid); line-height:1.7; margin-bottom:12px;">
-      Amazonを中心に越境EC事業を展開し、欧米市場向けネイル用品の企画・販売を行う企業。
+    <div class="exp-card">
+      <div class="exp-year">2022–23</div>
+      <span class="exp-type-tag">越境ECデザイン</span>
+      <div class="exp-company">広州米希国際貿易有限公司</div>
+      <div class="exp-period">2022.05 — 2023.02 ｜ グラフィックデザイナー</div>
+      <div style="font-size:0.75rem; color:var(--gray-mid); line-height:1.7; margin-bottom:0.75rem;">
+        Amazonを中心に越境EC事業を展開し、欧米市場向けネイル用品の企画・販売を行う企業。
+      </div>
+      <ul class="exp-tasks">
+        <li>Amazon向けの商品撮影・レタッチ・商品ページレイアウト制作</li>
+        <li>ネイル製品のパッケージデザイン・新商品プロモーション動画編集</li>
+        <li>ターゲットである欧米ユーザーを意識し、商品の魅力が伝わるクリエイティブ制作を行った</li>
+      </ul>
     </div>
-    <ul class="exp-tasks">
-      <li>Amazon向けの商品撮影・レタッチ・商品ページレイアウト制作</li>
-      <li>ネイル製品のパッケージデザイン・新商品プロモーション動画編集</li>
-      <li>ターゲットである欧米ユーザーを意識し、商品の魅力が伝わるクリエイティブ制作を行った</li>
-    </ul>
-  </div>
 
-  <!-- ③ 広州新隆泰科技発展有限公司 -->
-  <div class="exp-card">
-    <div class="exp-year">2023–25</div>
-    <span class="exp-type-tag">EC・プロダクトデザイン</span>
-    <div class="exp-company">広州新隆泰科技発展有限公司</div>
-    <div class="exp-period">2023.02 — 2025.08 ｜ グラフィックデザイナー</div>
-    <div style="font-size:12px; color:var(--gray-mid); line-height:1.7; margin-bottom:12px;">
-      サンリオをはじめとするIPライセンス商品の企画・販売を行い、スーツケースやボトルなどの生活雑貨を展開する企業。
+    <div class="exp-card">
+      <div class="exp-year">2023–25</div>
+      <span class="exp-type-tag">EC・プロダクトデザイン</span>
+      <div class="exp-company">広州新隆泰科技発展有限公司</div>
+      <div class="exp-period">2023.02 — 2025.08 ｜ グラフィックデザイナー</div>
+      <div style="font-size:0.75rem; color:var(--gray-mid); line-height:1.7; margin-bottom:0.75rem;">
+        サンリオをはじめとするIPライセンス商品の企画・販売を行い、スーツケースやボトルなどの生活雑貨を展開する企業。
+      </div>
+      <ul class="exp-tasks">
+        <li>京東・天猫向けの商品画像制作</li>
+        <li>スーツケース・バッグ・ボトルなどのプロダクトデザイン</li>
+        <li>展示会用パンフレット・展示パネル制作</li>
+        <li>IPの世界観やブランドイメージを大切にしながら、オンライン・オフライン双方で一貫したクリエイティブ制作に携わった</li>
+      </ul>
     </div>
-    <ul class="exp-tasks">
-      <li>京東・天猫向けの商品画像制作</li>
-      <li>スーツケース・バッグ・ボトルなどのプロダクトデザイン</li>
-      <li>展示会用パンフレット・展示パネル制作</li>
-      <li>IPの世界観やブランドイメージを大切にしながら、オンライン・オフライン双方で一貫したクリエイティブ制作に携わった</li>
-    </ul>
-  </div>
 
-</div>
   </div>
 </section>
 
-
-<!-- ============================================================
-     SELF PR
-     ============================================================ -->
+<!-- 自己PR・制作実績も同じページに入れた。ページを分けると行き来が面倒なので、スクロールだけで全部見られるようにした -->
+<!-- 自己PRセクション：2カラムにして、自己PRとガクチカを並べて読めるようにした。
+     背景色を変えてカードを視覚的に分けている -->
 <section id="pr" style="background:var(--white);">
   <div class="section-header">
     <div class="section-arrows">
@@ -227,23 +243,26 @@
     <div class="section-title">自己PR ／ 学生時代</div>
   </div>
   <div class="pr-grid">
+
+    <!-- 自己PR：強みをタイトルで先に見せてから、本文で補足する構成にした -->
     <div class="pr-card">
       <span class="pr-accent">自己PR</span>
-      <div class="pr-card-title">初めてのことでも、<br>最後までやり切る力</div>
-      <div class="pr-card-text">私の強みは、初めてのことでも自分で考えながら取り組み、最後までやり切ることです。中国では約5年間、日用品やEC関連のデザイン業務に携わり、商品画像やパッケージ、販促物の制作などを担当してきました。扱う商品が変わるたびに必要な知識や見せ方も違いましたが、その都度調べたり周囲に確認したりしながら対応してきました。現在は専門学校でWebデザインやITを学んでいます。新しいことを学び続けながら、これまでの経験も生かして仕事の幅を広げていきたいです。</div>
+      <div class="pr-card-title">相手の話を聞いて、<br>合わせて動く力</div>
+      <div class="pr-card-text">私の強みは、相手の話をよく聞いて、合わせて動けることです。前職の5年間は、お客様や担当の方の要望を聞いて、ECの商品ページを作っていました。この強みを生かして、周りの人と協力して、お互いに力を発揮できる環境をつくれる社会人になりたいです。</div>
     </div>
+
+    <!-- ガクチカ：アクセントカラーをシアンにして自己PRと区別した -->
     <div class="pr-card" style="background:var(--card-bg);">
       <span class="pr-accent" style="background:var(--cyan); color:var(--dark);">ガクチカ</span>
-      <div class="pr-card-title">「なぜそうするのか」を<br>意識した学び直し</div>
-      <div class="pr-card-text">専門学校では、これまで仕事で経験してきたことを基礎から学び直すことに力を入れています。実務では感覚で進めていた部分も多かったため、HTMLや色彩などを学ぶ中で「なぜそうするのか」を意識するようになりました。分からないところはそのままにせず、自分で調べたり先生に質問したりしながら理解を深めています。新しい知識を身につけることの面白さを感じながら学んでいます。</div>
+      <div class="pr-card-title">全員の考えを聞いて、<br>力を出し合える環境づくり</div>
+      <div class="pr-card-text">専門学校で、大学生向けの収入と支出を計算するウェブアプリを、グループで作りました。私は、サービスの案、画面の構成、機能を担当しました。決める時は、まずメンバー一人ひとりの考えを最後まで聞き、それぞれの得意なことに合わせて担当を分けました。全員が力を出し合えるようになり、お互いに助け合える環境が、よい制作につながると学びました。</div>
     </div>
+
   </div>
 </section>
 
-
-<!-- ============================================================
-     WORKS
-     ============================================================ -->
+<!-- 制作実績セクション：6つの作品をカードで一覧表示した。
+     クリックするとモーダルが開いて詳細と画像が見られるようになっている -->
 <section id="works" class="works-section">
   <div class="section-header">
     <div class="section-arrows">
@@ -251,8 +270,44 @@
     </div>
     <div class="section-title">制作実績</div>
   </div>
+  <!-- 制作実績は2つの棚に分けた。専門学校で作ったコード系を先に、前職のデザイン系をあとに置いている。
+       どちらもカードをクリック→モーダルが開く、という同じ動きにしている -->
+  <div class="works-group-head">
+    <span class="works-group-num">01 / CODE</span>
+    <div><div class="works-group-title">Web・プログラミング制作</div>
+    <div class="works-group-sub">専門学校で作ったもの。ブラウザでそのまま動かせます。</div></div>
+  </div>
+  <div class="works-grid two">
+    <div class="work-card" onclick="openModal('web1')">
+      <div class="work-card-header"><span class="work-card-cat">Webアプリ / グループ開発</span><div class="work-card-dots"><div class="work-dot" style="background:#FF8A00"></div><div class="work-dot" style="background:#fff"></div><div class="work-dot" style="background:#111"></div></div></div>
+      <img src="images/web1_thumb.jpg" alt="MyLifeBudget" style="width:100%; aspect-ratio:2.86 / 1; object-fit:cover; display:block;">
+      <div class="work-card-body">
+        <div class="work-card-name">MyLifeBudget（学生向け家計簿アプリ）</div>
+        <div class="work-card-desc">大学生・専門学校生向けの家計簿Webアプリ。操作がシンプルで、画面が見やすい。</div>
+        <div class="work-card-tags"><span class="work-tag">グループ開発</span><span class="work-tag">Webアプリ</span><span class="work-tag">画面設計</span></div>
+        <div class="work-card-cta">触ってみる</div>
+      </div>
+    </div>
+    <div class="work-card" onclick="openModal('web2')">
+      <div class="work-card-header"><span class="work-card-cat">ゲーム / Scratch</span><div class="work-card-dots"><div class="work-dot" style="background:#3DBE5A"></div><div class="work-dot" style="background:#E8386D"></div><div class="work-dot" style="background:#FFD700"></div></div></div>
+      <img src="images/web2_thumb.png" alt="フルーツ忍者" style="width:100%; aspect-ratio:2.86 / 1; object-fit:cover; display:block;">
+      <div class="work-card-body">
+        <div class="work-card-name">フルーツ忍者</div>
+        <div class="work-card-desc">学期末の展示会用に作ったゲーム。4〜6歳の子どもでも遊べる簡単な操作で、ハイスコアランキング付き。</div>
+        <div class="work-card-tags"><span class="work-tag">Scratch</span><span class="work-tag">ミニゲーム</span><span class="work-tag">ランキング</span></div>
+        <div class="work-card-cta">遊んでみる</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="works-group-head">
+    <span class="works-group-num">02 / DESIGN</span>
+    <div><div class="works-group-title">グラフィック・プロダクトデザイン</div>
+    <div class="works-group-sub">前職のEC・IPライセンス商品で作ったもの。</div></div>
+  </div>
   <div class="works-grid">
 
+    <!-- 作品①：保温カップのパッケージデザイン -->
     <div class="work-card" onclick="openModal('work1')">
       <div class="work-card-header">
         <span class="work-card-cat">プロダクトデザイン</span>
@@ -263,7 +318,7 @@
         </div>
       </div>
       <img src="images/work1_thumb.jpg" alt="ViVi Deer 保温カップ"
-     style="width:100%; height:140px; object-fit:cover; display:block;">
+       style="width:100%; height:8.75rem; object-fit:cover; display:block;">
       <div class="work-card-body">
         <div class="work-card-name">2024敦煌文創「張月鹿」保温カップ</div>
         <div class="work-card-desc">女性向けギフト用保温カップ。敦煌文化をテーマにした瑞獣シリーズ。グラデーション配色による幻想的なデザイン。</div>
@@ -272,6 +327,7 @@
       </div>
     </div>
 
+    <!-- 作品②：キャラクターボトルのデザイン -->
     <div class="work-card" onclick="openModal('work2')">
       <div class="work-card-header">
         <span class="work-card-cat">プロダクトデザイン</span>
@@ -282,7 +338,7 @@
         </div>
       </div>
       <img src="images/work2_thumb.jpg" alt="ZOMBIES CAT 水筒シリーズ"
-     style="width:100%; height:140px; object-fit:cover; display:block;">
+       style="width:100%; height:8.75rem; object-fit:cover; display:block;">
       <div class="work-card-body">
         <div class="work-card-name">ZOMBIES CAT 水筒シリーズ</div>
         <div class="work-card-desc">ユニセックス向けスポーツ・アウトドア用ステンレスボトル「魔鬼猫クラシックシリーズ」2024年モデルを担当。</div>
@@ -291,6 +347,7 @@
       </div>
     </div>
 
+    <!-- 作品③：IPライセンス商品のスーツケースデザイン -->
     <div class="work-card" onclick="openModal('work3')">
       <div class="work-card-header">
         <span class="work-card-cat">プロダクトデザイン</span>
@@ -300,16 +357,17 @@
           <div class="work-dot" style="background:#dda0dd"></div>
         </div>
       </div>
-    <img src="images/work3_thumb.jpg" alt="Hello Kitty グラデーションスーツケース"
-     style="width:100%; height:140px; object-fit:cover; display:block;">
+      <img src="images/work3_thumb.jpg" alt="Hello Kitty グラデーションスーツケース"
+       style="width:100%; height:8.75rem; object-fit:cover; display:block;">
       <div class="work-card-body">
         <div class="work-card-name">Hello Kitty グラデーションスーツケース</div>
-        <div class="work-card-desc">中高生向け。3Dエンボス加工とグラデーション配色により、キャラクターの魅力を引き立てた。。</div>
+        <div class="work-card-desc">中高生向け。3Dエンボス加工とグラデーション配色により、キャラクターの魅力を引き立てた。</div>
         <div class="work-card-tags"><span class="work-tag">プロダクト</span><span class="work-tag">IP活用</span><span class="work-tag">3Dエンボス</span></div>
         <div class="work-card-cta">詳細を見る</div>
       </div>
     </div>
 
+    <!-- 作品④：ECページのレイアウト・撮影ディレクション -->
     <div class="work-card" onclick="openModal('work4')">
       <div class="work-card-header">
         <span class="work-card-cat">ECレイアウト / 撮影</span>
@@ -320,7 +378,7 @@
         </div>
       </div>
       <img src="images/work4_thumb.jpg" alt="Hello Kitty スーツケース EC詳細ページ"
-     style="width:100%; height:140px; object-fit:cover; display:block;">
+       style="width:100%; height:8.75rem; object-fit:cover; display:block;">
       <div class="work-card-body">
         <div class="work-card-name">Hello Kitty スーツケース EC詳細ページ</div>
         <div class="work-card-desc">商品企画から撮影ディレクション、画像レタッチ、EC商品画像制作まで担当。</div>
@@ -329,6 +387,7 @@
       </div>
     </div>
 
+    <!-- 作品⑤：越境EC向けA+コンテンツ制作 -->
     <div class="work-card" onclick="openModal('work5')">
       <div class="work-card-header">
         <span class="work-card-cat">越境EC撮影 / A+</span>
@@ -339,7 +398,7 @@
         </div>
       </div>
       <img src="images/work5_thumb.jpg" alt="ジェルネイル・ネイルパウダー A+画像"
-     style="width:100%; height:140px; object-fit:cover; display:block;">
+       style="width:100%; height:8.75rem; object-fit:cover; display:block;">
       <div class="work-card-body">
         <div class="work-card-name">ジェルネイル・ネイルパウダー A+画像</div>
         <div class="work-card-desc">Amazon・Alibaba向け。テーマ別撮影・後処理・A+コンテンツ制作。</div>
@@ -348,6 +407,7 @@
       </div>
     </div>
 
+    <!-- 作品⑥：高級ブランドのロゴ・パッケージデザイン -->
     <div class="work-card" onclick="openModal('work6')">
       <div class="work-card-header">
         <span class="work-card-cat">ブランドデザイン</span>
@@ -358,7 +418,7 @@
         </div>
       </div>
       <img src="images/work6_thumb.jpg" alt="BISHENGYF ブランディング"
-     style="width:100%; height:140px; object-fit:cover; display:block;">
+       style="width:100%; height:8.75rem; object-fit:cover; display:block;">
       <div class="work-card-body">
         <div class="work-card-name">BISHENGYF ネイルポリッシュ LOGO・外箱</div>
         <div class="work-card-desc">欧米向け高級感ブランド。ブラック×ゴールド×レーザーエンボス加工。</div>
@@ -372,10 +432,6 @@
 
 <div class="stripe-bar"></div>
 
-
-<!-- ============================================================
-     FOOTER
-     ============================================================ -->
 <footer>
   <div>
     <div class="footer-name">YANTONG <span>YAN</span></div>
@@ -384,21 +440,18 @@
   <div style="text-align:right;">
     <div class="footer-email">saitomaon@gmail.com</div>
     <div class="footer-email">080-2881-8279</div>
-    <div style="margin-top:16px;"><span class="footer-badge">OPEN TO WORK</span></div>
+    <div style="margin-top:1rem;"><span class="footer-badge">OPEN TO WORK</span></div>
   </div>
 </footer>
 
+<!-- モーダル：作品カードをクリックすると開く詳細ウィンドウ。
+     jsでopen/closeを制御しているので、HTMLは器だけ用意している -->
 
-<!-- ============================================================
-     MODALS (Work Details)
-     ============================================================ -->
-
-<!-- Modal: Work 1 -->
 <div class="modal-overlay" id="modal-work1" onclick="closeOutside(event,'work1')">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal('work1')">&#10005;</button>
     <img src="images/work1_hero.jpg" alt="ViVi Deer"
-     style="width:100%; height:300px; object-fit:cover; display:block;">
+     style="width:100%; height:18.75rem; object-fit:cover; display:block;">
     <div class="modal-header">
       <div class="modal-cat">プロダクトデザイン</div>
       <div class="modal-title">2024敦煌文創「張月鹿」保温カップ</div>
@@ -406,7 +459,7 @@
     <div class="modal-body">
       <div class="modal-desc">女性向けギフト商品として企画された保温カップ。敦煌文化をテーマとした瑞獣シリーズのイラストを活かしながら、幻想的な世界観を表現するためグラデーション配色を採用。商品本体のレイアウト設計からパッケージデザインまで一貫して担当した。</div>
       <div class="modal-images">
-       <div class="modal-img-item"><img src="images/work1_01.jpg" alt="正面デザイン"></div>
+        <div class="modal-img-item"><img src="images/work1_01.jpg" alt="正面デザイン"></div>
         <div class="modal-img-item"><img src="images/work1_02.jpg" alt="背面デザイン"></div>
         <div class="modal-img-item"><img src="images/work1_03.jpg" alt="完成品イメージ"></div>
         <div class="modal-img-item"><img src="images/work1_04.jpg" alt="パッケージ平展図"></div>
@@ -422,19 +475,17 @@
   </div>
 </div>
 
-<!-- Modal: Work 2 -->
 <div class="modal-overlay" id="modal-work2" onclick="closeOutside(event,'work2')">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal('work2')">&#10005;</button>
     <img src="images/work2_hero.jpg" alt="ZOMBIES CAT"
-     style="width:100%; height:300px; object-fit:cover; display:block;">
+     style="width:100%; height:18.75rem; object-fit:cover; display:block;">
     <div class="modal-header">
       <div class="modal-cat">プロダクトデザイン</div>
       <div class="modal-title">ZOMBIES CAT 水筒シリーズ</div>
     </div>
     <div class="modal-body">
-      <div class="modal-desc">ユニセックス向けスポーツ・アウトドア用ステンレスボトル「魔鬼猫クラシックシリーズ（2024年モデル）」のデザインを担当。
-     運動やレジャーシーンを想定した400mlボトル。内胆にSUS316、外装にSUS304ステンレスを採用。PANTONEによる配色指定から、本体グラフィック（正面・背面）、パッケージ展開図の制作まで一貫して担当。</div>
+      <div class="modal-desc">ユニセックス向けスポーツ・アウトドア用ステンレスボトル「魔鬼猫クラシックシリーズ（2024年モデル）」のデザインを担当。運動やレジャーシーンを想定した400mlボトル。内胆にSUS316、外装にSUS304ステンレスを採用。PANTONEによる配色指定から、本体グラフィック（正面・背面）、パッケージ展開図の制作まで一貫して担当。</div>
       <div class="modal-images">
         <div class="modal-img-item"><img src="images/work2_01.jpg" alt="完成品イメージ"></div>
         <div class="modal-img-item"><img src="images/work2_02.jpg" alt="ストリート パッケージ"></div>
@@ -449,12 +500,11 @@
   </div>
 </div>
 
-<!-- Modal: Work 3 -->
 <div class="modal-overlay" id="modal-work3" onclick="closeOutside(event,'work3')">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal('work3')">&#10005;</button>
     <img src="images/work3_hero.jpg" alt="Hello Kitty グラデーションスーツケース"
-     style="width:100%; height:300px; object-fit:cover; display:block;">
+     style="width:100%; height:18.75rem; object-fit:cover; display:block;">
     <div class="modal-header">
       <div class="modal-cat">プロダクトデザイン</div>
       <div class="modal-title">Hello Kitty グラデーションスーツケース</div>
@@ -462,9 +512,9 @@
     <div class="modal-body">
       <div class="modal-desc">中高生向けスーツケース（20・24インチ）のデザインを担当。旅行やレジャーシーンでの使用を想定し、ミント×ピンクのグラデーション配色を採用。Hello Kittyのフェイス部分には3Dエンボス加工を施し、キャラクターの存在感と商品の付加価値を高めた。デザイン設計から試作確認、EC掲載用ビジュアル制作まで一貫して担当。</div>
       <div class="modal-images">
-         <div class="modal-img-item"><img src="images/work3_01.jpg" alt="デザイン図"></div>
-         <div class="modal-img-item"><img src="images/work3_02.jpg" alt="完成品 実写"></div>
-         <div class="modal-img-item"><img src="images/work3_03.jpg" alt="EC掲載用画像"></div>
+        <div class="modal-img-item"><img src="images/work3_01.jpg" alt="デザイン図"></div>
+        <div class="modal-img-item"><img src="images/work3_02.jpg" alt="完成品 実写"></div>
+        <div class="modal-img-item"><img src="images/work3_03.jpg" alt="EC掲載用画像"></div>
       </div>
       <div class="modal-tags">
         <span class="modal-tag">キャラクター商品</span>
@@ -476,11 +526,11 @@
   </div>
 </div>
 
-<!-- Modal: Work 4 -->
 <div class="modal-overlay" id="modal-work4" onclick="closeOutside(event,'work4')">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal('work4')">&#10005;</button>
-    <img src="images/work4_hero.jpg" alt="Hello Kitty スーツケース EC詳細ページ" style="width:100%; height:300px; object-fit:cover; display:block;">
+    <img src="images/work4_hero.jpg" alt="Hello Kitty スーツケース EC詳細ページ"
+     style="width:100%; height:18.75rem; object-fit:cover; display:block;">
     <div class="modal-header">
       <div class="modal-cat">ECレイアウト / 撮影</div>
       <div class="modal-title">Hello Kitty スーツケース EC詳細ページ</div>
@@ -500,11 +550,11 @@
   </div>
 </div>
 
-<!-- Modal: Work 5 -->
 <div class="modal-overlay" id="modal-work5" onclick="closeOutside(event,'work5')">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal('work5')">&#10005;</button>
-    <img src="images/work5_hero.jpg" alt="ジェルネイル・ネイルパウダー A+画像" style="width:100%; height:300px; object-fit:cover; display:block;">
+    <img src="images/work5_hero.jpg" alt="ジェルネイル・ネイルパウダー A+画像"
+     style="width:100%; height:18.75rem; object-fit:cover; display:block;">
     <div class="modal-header">
       <div class="modal-cat">越境EC撮影 / A+コンテンツ</div>
       <div class="modal-title">ジェルネイル・ネイルパウダー A+画像</div>
@@ -512,10 +562,9 @@
     <div class="modal-body">
       <div class="modal-desc">クリスマス・マカロン・メタリック・マーメイドなどテーマ別の商品撮影・後処理・A+コンテンツを制作。Amazon・Alibabaプラットフォーム向けに最適化。撮影から合成・レタッチ・レイアウトまで全工程を担当。</div>
       <div class="modal-images">
-       <div class="modal-img-item"><img src="images/work5_01.jpg" alt="EC掲載用画像"></div>
-       <div class="modal-img-item"><img src="images/work5_02.jpg" alt="EC掲載用画像"></div>
-       <div class="modal-img-item"><img src="images/work5_03.jpg" alt="EC掲載用画像"></div>
-       
+        <div class="modal-img-item"><img src="images/work5_01.jpg" alt="EC掲載用画像"></div>
+        <div class="modal-img-item"><img src="images/work5_02.jpg" alt="EC掲載用画像"></div>
+        <div class="modal-img-item"><img src="images/work5_03.jpg" alt="EC掲載用画像"></div>
       </div>
       <div class="modal-tags">
         <span class="modal-tag">商品撮影</span>
@@ -528,11 +577,11 @@
   </div>
 </div>
 
-<!-- Modal: Work 6 -->
 <div class="modal-overlay" id="modal-work6" onclick="closeOutside(event,'work6')">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal('work6')">&#10005;</button>
-    <img src="images/work6_hero.jpg" alt="BISHENGYF" style="width:100%; height:300px; object-fit:cover; display:block;">
+    <img src="images/work6_hero.jpg" alt="BISHENGYF"
+     style="width:100%; height:18.75rem; object-fit:cover; display:block;">
     <div class="modal-header">
       <div class="modal-cat">ブランドデザイン</div>
       <div class="modal-title">BISHENGYF ネイルポリッシュ LOGO・外箱デザイン</div>
@@ -553,10 +602,45 @@
   </div>
 </div>
 
+<!-- Webアプリとゲームのモーダル：上の画像の代わりに、実物をiframeで埋め込んでその場で動かせるようにした。
+     開いたときだけ読み込む（data-src）ので、ページを開いた時点では重くならない -->
+<div class="modal-overlay" id="modal-web1" onclick="closeOutside(event,'web1')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('web1')">&#10005;</button>
+    <div class="embed-box"><iframe data-src="https://vga01-wi260006-beep.github.io/mylifebudget/" title="MyLifeBudget" loading="lazy"></iframe></div>
+    <div class="modal-header">
+      <div class="modal-cat">Webアプリ / グループ開発</div>
+      <div class="modal-title">MyLifeBudget（学生向け家計簿アプリ）</div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-desc">大学生・専門学校生向けの家計簿Webアプリ。操作がシンプルで、画面が見やすいことを意識した。予算設定、記帳、ToDoリスト、留学生向けの通貨換算機能がある。デザインはオレンジと白で、元気で明るい印象にした。グループ制作で、私はサービスの案・画面の構成・機能を担当した。</div>
+      <a class="modal-link" href="https://vga01-wi260006-beep.github.io/mylifebudget/" target="_blank" rel="noopener">別タブで開く →</a>
+      <div class="modal-tags">
+        <span class="modal-tag">グループ開発</span><span class="modal-tag">Webアプリ</span><span class="modal-tag">画面設計</span><span class="modal-tag">GitHub Pages</span>
+      </div>
+    </div>
+  </div>
+</div>
 
-<!-- ============================================================
-     LIGHTBOX
-     ============================================================ -->
+<div class="modal-overlay" id="modal-web2" onclick="closeOutside(event,'web2')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('web2')">&#10005;</button>
+    <div class="embed-box scratch"><iframe data-src="https://scratch.mit.edu/projects/1450214198/embed" title="フルーツ忍者" allowfullscreen></iframe></div>
+    <div class="modal-header">
+      <div class="modal-cat">ゲーム / Scratch</div>
+      <div class="modal-title">フルーツ忍者</div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-desc">1年生の学期末の展示会で出したミニゲーム。見学に来る4〜6歳の子どもたちが対象なので、みんなが知っている「フルーツニンジャ」をモチーフにして、操作が簡単で遊びやすいようにした。先生や学生も見学に来るので、ハイスコアランキングを入れて、遊びに来た人同士で競えるようにした。Scratchで制作。</div>
+      <a class="modal-link" href="https://scratch.mit.edu/projects/1450214198" target="_blank" rel="noopener">Scratchで開く →</a>
+      <div class="modal-tags">
+        <span class="modal-tag">Scratch</span><span class="modal-tag">ミニゲーム</span><span class="modal-tag">ハイスコアランキング</span><span class="modal-tag">展示会</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ライトボックス：jsで操作するので中身はほぼ空、表示はすべてmain.jsが制御する -->
 <div id="lightbox">
   <button class="lb-close" onclick="closeLightbox()">&#10005;</button>
   <button class="lb-prev" onclick="lbPrev()">&#8249;</button>
@@ -569,12 +653,8 @@
   <div id="lb-dots"></div>
 </div>
 
-
-<!-- ============================================================
-     SCRIPTS
-     ============================================================ -->
+<!-- ↓jsの演出効果の実装にAIを活用しました↓ -->
 <script src="main.js"></script>
-
 
 </body>
 </html>
